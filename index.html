@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Sejarah Fase E - SMAN 4 Pangkep</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d131a;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Maintain aspect ratio simulated container */
+        .ratio-16-9 {
+            aspect-ratio: 16 / 9;
+        }
+        /* Custom scrollbars */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center p-2 md:p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-950 via-slate-950 to-neutral-950">
+
+    <div class="w-full max-w-7xl mx-auto bg-slate-900/80 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden flex flex-col ratio-16-9 backdrop-blur-md relative">
+        
+        <header class="bg-gradient-to-r from-emerald-900/90 via-slate-900/95 to-emerald-950/90 border-b border-emerald-500/20 px-6 py-3 flex justify-between items-center z-10 shrink-0">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-emerald-500/20 rounded-lg border border-emerald-500/30 animate-pulse">
+                    <i data-lucide="scroll" class="w-6 h-6 text-emerald-400"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm md:text-base font-extrabold tracking-wide text-emerald-300 uppercase">
+                        Media Pembelajaran Interaktif Sejarah
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-slate-300 font-medium">
+                        Materi: Pengertian & Guna Sejarah (Fase E/Kelas X)
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-right flex items-center space-x-4">
+                <div class="hidden md:block">
+                    <p class="text-xs text-slate-300 font-semibold">Penyusun: <span class="text-emerald-300">Mujalil Idris, S.S., S.Pd., Gr., M.Pd.</span></p>
+                    <p class="text-[10px] text-slate-400">SMAN 4 Pangkep</p>
+                </div>
+                <!-- Audio Toggle Control -->
+                <button onclick="toggleSound()" id="soundBtn" class="p-2 bg-slate-800 hover:bg-emerald-800/50 rounded-lg border border-slate-700 hover:border-emerald-500/40 transition-colors text-slate-300 hover:text-emerald-300" title="Aktifkan/Matikan Suara">
+                    <i data-lucide="volume-2" id="soundIcon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex flex-1 overflow-hidden">
+            
+            <!-- ====== SEPARUH KIRI: Panel Interaktif Konten ====== -->
+            <section class="w-1/2 border-r border-emerald-500/10 flex flex-col bg-slate-900/40">
+                
+                <!-- Tab Navigation Buttons -->
+                <nav class="flex border-b border-slate-800 bg-slate-950/40 p-2 gap-2 shrink-0">
+                    <button id="tab-tujuan" onclick="switchTab('tujuan')" class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-300 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                        <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                        <span>Tujuan</span>
+                    </button>
+                    <button id="tab-materi" onclick="switchTab('materi')" class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-300 bg-slate-800/40 border border-slate-700/50 text-slate-400 hover:text-slate-200">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                        <span>Materi</span>
+                    </button>
+                    <button id="tab-evaluasi" onclick="switchTab('evaluasi')" class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-300 bg-slate-800/40 border border-slate-700/50 text-slate-400 hover:text-slate-200">
+                        <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+                        <span>Evaluasi</span>
+                    </button>
+                </nav>
+
+                <!-- Dynamic Content Viewer -->
+                <div class="flex-1 overflow-y-auto p-4 md:p-6 custom-scroll">
+                    
+                    <!-- 1. TUJUAN PEMBELAJARAN -->
+                    <div id="content-tujuan" class="space-y-4">
+                        <div class="flex items-center space-x-2 text-emerald-400">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            <h2 class="text-base font-bold uppercase tracking-wider">Tujuan Pembelajaran Fase E</h2>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Setelah mempelajari modul interaktif ini dan mengeksplorasi simulasi pohon sejarah 3D, siswa diharapkan mampu:
+                        </p>
+                        <div class="grid gap-3 pt-2">
+                            <div class="p-3 bg-slate-800/40 border border-emerald-500/20 rounded-xl flex items-start space-x-3 transition-transform hover:translate-x-1 duration-200">
+                                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold shrink-0">1</span>
+                                <p class="text-xs text-slate-200 leading-relaxed">Menjelaskan pengertian sejarah secara etimologis (dari asal kata <span class="text-emerald-300 font-semibold italic">Syajaratun</span>) serta menurut para pakar sejarah dengan tepat.</p>
+                            </div>
+                            <div class="p-3 bg-slate-800/40 border border-emerald-500/20 rounded-xl flex items-start space-x-3 transition-transform hover:translate-x-1 duration-200">
+                                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold shrink-0">2</span>
+                                <p class="text-xs text-slate-200 leading-relaxed">Menganalisis perbedaan empat jenis kegunaan sejarah (Edukatif, Inspiratif, Rekreatif, dan Instruktif) dalam kehidupan bermasyarakat.</p>
+                            </div>
+                            <div class="p-3 bg-slate-800/40 border border-emerald-500/20 rounded-xl flex items-start space-x-3 transition-transform hover:translate-x-1 duration-200">
+                                <span class="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold shrink-0">3</span>
+                                <p class="text-xs text-slate-200 leading-relaxed">Menghubungkan konsep kesinambungan peristiwa masa lalu, masa kini, dan masa depan menggunakan perumpamaan akar, batang, dan ranting pohon.</p>
+                            </div>
+                        </div>
+                        <!-- Guide banner linking left and right -->
+                        <div class="mt-4 p-3 bg-emerald-950/40 border border-emerald-500/40 rounded-xl flex items-center justify-between text-xs text-emerald-300">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="arrow-right-circle" class="w-5 h-5 animate-bounce"></i>
+                                <span>Gunakan simulasi <strong class="font-bold">Pohon 3D</strong> di sebelah kanan untuk memperdalam pemahaman!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. URAIAN MATERI -->
+                    <div id="content-materi" class="space-y-6 hidden">
+                        <!-- Subsection A: Pengertian Sejarah -->
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2 text-emerald-400 border-b border-slate-800 pb-1.5">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                                <h3 class="text-sm font-bold uppercase tracking-wider">A. Pengertian Sejarah</h3>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Kata <span class="text-emerald-300 font-bold">Sejarah</span> berasal dari bahasa Arab yaitu <strong class="italic text-emerald-300">Syajaratun</strong> yang berarti <strong class="underline decoration-emerald-500">Pohon</strong>. 
+                                Pohon melambangkan silsilah, pertumbuhan, dan perkembangan yang terus-menerus bercabang dari akar (masa lampau) hingga daun teratas (masa depan).
+                            </p>
+                            
+                            <!-- Key thinkers cards -->
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <div class="p-2.5 bg-slate-800/50 rounded-lg border border-slate-700/60">
+                                    <h4 class="text-xs font-bold text-emerald-300">Herodotus</h4>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Sejarah tidak berkembang lurus ke depan, melainkan melingkar yang dipengaruhi keadaan manusia.</p>
+                                </div>
+                                <div class="p-2.5 bg-slate-800/50 rounded-lg border border-slate-700/60">
+                                    <h4 class="text-xs font-bold text-emerald-300">Sartono Kartodirdjo</h4>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Membagi sejarah ke dalam pengertian Objektif (aktual) dan Subjektif (konstruksi penulisan).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subsection B: Guna Sejarah -->
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2 text-emerald-400 border-b border-slate-800 pb-1.5">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <h3 class="text-sm font-bold uppercase tracking-wider">B. Empat Kegunaan Sejarah</h3>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="p-2 bg-gradient-to-br from-slate-800 to-emerald-950/20 rounded-lg border border-emerald-500/10">
+                                    <span class="font-bold text-emerald-400 block">1. Edukatif</span>
+                                    <span class="text-[10px] text-slate-300">Sebagai sarana belajar dari kebijaksanaan masa lampau demi merancang keputusan saat ini.</span>
+                                </div>
+                                <div class="p-2 bg-gradient-to-br from-slate-800 to-emerald-950/20 rounded-lg border border-emerald-500/10">
+                                    <span class="font-bold text-emerald-400 block">2. Inspiratif</span>
+                                    <span class="text-[10px] text-slate-300">Memberi ilham, kebanggaan, dan kekuatan moral perjuangan kepada generasi penerus.</span>
+                                </div>
+                                <div class="p-2 bg-gradient-to-br from-slate-800 to-emerald-950/20 rounded-lg border border-emerald-500/10">
+                                    <span class="font-bold text-emerald-400 block">3. Rekreatif</span>
+                                    <span class="text-[10px] text-slate-300">Menyuguhkan pesona keindahan estetis dan tamasya imajinatif melalui warisan sejarah.</span>
+                                </div>
+                                <div class="p-2 bg-gradient-to-br from-slate-800 to-emerald-950/20 rounded-lg border border-emerald-500/10">
+                                    <span class="font-bold text-emerald-400 block">4. Instruktif</span>
+                                    <span class="text-[10px] text-slate-300">Menjadi alat bantu teknis atau rujukan ilmiah dalam mentransfer kompetensi tertentu.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. EVALUASI INTERAKTIF (QUIZ PANEL) -->
+                    <div id="content-evaluasi" class="space-y-4 hidden">
+                        <!-- Quiz Start screen -->
+                        <div id="quiz-start" class="text-center space-y-4 py-4">
+                            <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mx-auto animate-bounce">
+                                <i data-lucide="help-circle" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-emerald-300">Evaluasi Pemahaman Materi</h3>
+                                <p class="text-xs text-slate-400 mt-1">Uji kemampuan diri Anda melalui 10 soal pilihan ganda interaktif.</p>
+                                <p class="text-[10px] text-amber-400 mt-2 font-mono flex justify-center items-center gap-1">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> 1 Jawaban Benar dari 5 Opsi Pilihan (A - E)
+                                </p>
+                            </div>
+                            <button onclick="startQuiz()" class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all inline-flex items-center gap-2">
+                                <span>Mulai Evaluasi</span>
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Quiz Active Question Screen -->
+                        <div id="quiz-active" class="hidden space-y-4">
+                            <!-- Progress tracker -->
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-semibold text-emerald-400">Pertanyaan <span id="quiz-num">1</span> dari 10</span>
+                                <div class="w-2/3 bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-700">
+                                    <div id="quiz-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 10%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Question content -->
+                            <div class="p-3 bg-slate-950/40 border border-slate-800 rounded-xl">
+                                <p id="quiz-question" class="text-xs md:text-sm font-semibold text-slate-100 leading-relaxed">
+                                    Pertanyaan akan dirender di sini...
+                                </p>
+                            </div>
+
+                            <!-- Options container -->
+                            <div id="quiz-options" class="space-y-2">
+                                <!-- Rendered dynamically by javascript -->
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+                                <button id="quiz-btn-prev" onclick="prevQuestion()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 rounded-lg font-medium inline-flex items-center gap-1 hover:text-white transition-all disabled:opacity-50" disabled>
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Kembali
+                                </button>
+                                <button id="quiz-btn-action" onclick="checkAnswer()" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-lg active:scale-95 transition-all">
+                                    Periksa Jawaban
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result screen -->
+                        <div id="quiz-result" class="hidden text-center space-y-4 py-4">
+                            <div id="result-medal" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto text-emerald-400">
+                                <!-- Rendered dynamically -->
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-slate-100">Hasil Evaluasi Belajar</h3>
+                                <p class="text-xs text-slate-400 mt-1">Evaluasi Kompetensi Pengertian & Guna Sejarah</p>
+                            </div>
+                            
+                            <div class="flex justify-center space-x-6 py-2">
+                                <div class="bg-slate-950/40 border border-slate-800 px-4 py-2 rounded-xl">
+                                    <span class="block text-[10px] text-slate-400 font-semibold uppercase">Skor Akhir</span>
+                                    <span id="result-score" class="text-2xl font-black text-emerald-400">0</span>
+                                </div>
+                                <div class="bg-slate-950/40 border border-slate-800 px-4 py-2 rounded-xl">
+                                    <span class="block text-[10px] text-slate-400 font-semibold uppercase">Benar / Salah</span>
+                                    <span id="result-ratio" class="text-lg font-bold text-slate-200">0 / 10</span>
+                                </div>
+                            </div>
+
+                            <p id="result-feedback" class="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
+                                Feedback apresiasi pembelajaran...
+                            </p>
+
+                            <button onclick="restartQuiz()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold rounded-lg text-emerald-300 hover:text-emerald-200 border border-slate-700 transition-all active:scale-95 inline-flex items-center gap-1">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi Kuis
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Left footer/attribution block -->
+                <footer class="bg-slate-950/60 p-2 text-center text-[10px] text-slate-500 border-t border-slate-800/80 shrink-0">
+                    Mata Pelajaran Sejarah Kelas X Fase E - Implementasi Kurikulum Merdeka
+                </footer>
+            </section>
+
+            <!-- ====== SEPARUH KANAN: Panel Simulasi 3D/AR ====== -->
+            <section class="w-1/2 flex flex-col relative bg-slate-950">
+                
+                <!-- Floating Info Guide Overlay -->
+                <div class="absolute top-3 left-3 bg-slate-900/90 border border-emerald-500/30 backdrop-blur-md px-3 py-1.5 rounded-xl z-20 flex items-center space-x-2 text-xs shadow-lg max-w-[85%]">
+                    <span class="flex h-2.5 w-2.5 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-slate-200 font-medium text-[11px]">Interaksi Aktif: <span class="text-emerald-300 font-bold">Simulasi Pohon 3D / AR</span></span>
+                </div>
+
+                <!-- Assembly Edu Embed Viewer container -->
+                <div class="flex-1 w-full h-full relative z-10">
+                    <iframe
+                        src="https://viewer.assemblrworld.com/Embed/-u4xQrrt24r6it8HnpFG"
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen"
+                        allowfullscreen
+                        class="w-full h-full border-0 shadow-inner"
+                        style="background: radial-gradient(circle, #101c2c 0%, #060b13 100%);">
+                    </iframe>
+                </div>
+
+                <!-- Inline Interactive prompt helper bottom right -->
+                <div class="absolute bottom-3 right-3 left-3 bg-slate-900/90 border border-slate-800 backdrop-blur-md px-3 py-2 rounded-xl z-20 text-[10px] md:text-xs text-slate-400 flex items-center justify-between shadow-lg">
+                    <span class="flex items-center space-x-2">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Gunakan mouse/sentuhan di panel kanan untuk berinteraksi dengan visual pohon.</span>
+                    </span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Sound state and configuration
+        let isMuted = false;
+        
+        // Initialize simple synths using Tone.js for high compliance interactive sound cues
+        let correctSynth, wrongSynth, clickSynth;
+        
+        function initAudio() {
+            try {
+                correctSynth = new Tone.PolySynth(Tone.Synth).toDestination();
+                correctSynth.set({ volume: -15, envelope: { release: 0.1 } });
+                
+                wrongSynth = new Tone.Synth().toDestination();
+                wrongSynth.set({ volume: -15, envelope: { release: 0.4 } });
+                
+                clickSynth = new Tone.Synth().toDestination();
+                clickSynth.set({ volume: -20, envelope: { release: 0.05 } });
+            } catch (e) {
+                console.log("Audio contexts couldn't start automatically.");
+            }
+        }
+
+        function toggleSound() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('soundIcon');
+            const btn = document.getElementById('soundBtn');
+            if (isMuted) {
+                icon.setAttribute('data-lucide', 'volume-x');
+                btn.classList.add('bg-red-950/20', 'border-red-500/30', 'text-red-400');
+                btn.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-300');
+            } else {
+                icon.setAttribute('data-lucide', 'volume-2');
+                btn.classList.remove('bg-red-950/20', 'border-red-500/30', 'text-red-400');
+                btn.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-300');
+            }
+            lucide.createIcons();
+        }
+
+        function playSound(type) {
+            if (isMuted) return;
+            if (!correctSynth) initAudio(); // Lazy load audio contextual objects
+            
+            try {
+                // Ensure Tone.js audio context is ready
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                
+                if (type === 'correct') {
+                    correctSynth.triggerAttackRelease(["E4", "G4", "C5"], "0.25");
+                } else if (type === 'wrong') {
+                    wrongSynth.triggerAttackRelease("A2", "0.3");
+                } else if (type === 'click') {
+                    clickSynth.triggerAttackRelease("F4", "0.05");
+                }
+            } catch (err) {
+                console.warn("Audio playing issues: ", err);
+            }
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            playSound('click');
+            
+            // Hide all tabs
+            document.getElementById('content-tujuan').classList.add('hidden');
+            document.getElementById('content-materi').classList.add('hidden');
+            document.getElementById('content-evaluasi').classList.add('hidden');
+            
+            // De-select all buttons
+            ['tujuan', 'materi', 'evaluasi'].forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                btn.className = "flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-300 bg-slate-800/40 border border-slate-700/50 text-slate-400 hover:text-slate-200";
+            });
+
+            // Activate specific tab
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-300 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300";
+        }
+
+        // Quiz Question Dataset (10 Questions, 5 Options A-E)
+        const quizData = [
+            {
+                question: "Kata sejarah berasal dari kata 'syajaratun' yang berarti pohon. Hubungan antara pohon dan sejarah terletak pada...",
+                options: [
+                    "Daunnya yang selalu berguguran sepanjang musim di bumi",
+                    "Batangnya yang raksasa mencerminkan puncak kekuasaan politik kuno",
+                    "Struktur pohon dengan akar, batang, dan cabang yang melambangkan saling keterikatan peristiwa masa lalu hingga masa depan",
+                    "Buahnya yang manis melambangkan hak cipta peradaban yang dipetik oleh generasi berikutnya",
+                    "Pohon sebagai entitas alami yang menolak perubahan lingkungan sekitar"
+                ],
+                correct: 2, // Index 2 -> C
+                explanation: "Silsilah atau kesinambungan peristiwa sejarah digambarkan seperti pertumbuhan pohon dari akar (masa lampau), batang (perkembangan), hingga ranting/daun (masa kini & depan)."
+            },
+            {
+                question: "Herodotus, sejarawan terkemuka Yunani Kuno yang dijuluki 'Bapak Sejarah', merumuskan bahwa dinamika sejarah bergerak...",
+                options: [
+                    "Sangat linear lurus ke depan dengan tujuan akhir yang mutlak",
+                    "Melingkar yang tinggi rendah pasang surutnya disebabkan oleh keadaan manusia sendiri",
+                    "Konstan tanpa perubahan besar dari peradaban kuno hingga era modern",
+                    "Membentuk anak panah tajam yang melompat melompati generasi masa depan",
+                    "Menurun perlahan karena punahnya kebiasaan luhur nenek moyang"
+                ],
+                correct: 1, // Index 1 -> B
+                explanation: "Herodotus berpendapat sejarah bergerak melingkar (siklis), pasang surut tergantung pada kejayaan atau keterpurukan peradaban manusia."
+            },
+            {
+                question: "Seorang pelajar membaca biografi pertempuran heroik dan ketokohan para pahlawan bangsa sehingga termotivasi untuk belajar gigih. Hal ini merefleksikan guna sejarah sebagai fungsi...",
+                options: [
+                    "Edukatif",
+                    "Instruktif",
+                    "Rekreatif",
+                    "Inspiratif",
+                    "Spekulatif"
+                ],
+                correct: 3, // Index 3 -> D
+                explanation: "Guna sejarah yang memberikan dorongan moral, motivasi, imajinasi kreatif, dan ketokohan inspiratif dikategorikan sebagai fungsi Inspiratif."
+            },
+            {
+                question: "Mempelajari sejarah membuat masyarakat mengetahui faktor-faktor di balik kegagalan masa lalu agar terhindar dari kekeliruan berulang. Ini menunjukkan guna sejarah bernilai...",
+                options: [
+                    "Edukatif",
+                    "Rekreatif",
+                    "Instruktif",
+                    "Imajinatif",
+                    "Inspiratif"
+                ],
+                correct: 0, // Index 0 -> A
+                explanation: "Fungsi edukatif mengajarkan keteladanan, pelajaran, serta hikmah berharga agar tidak melakukan kesalahan yang sama ('Historia Magistra Vitae')."
+            },
+            {
+                question: "Ketika rombongan siswa berkunjung ke Benteng Somba Opu atau membaca epos petualangan masa lalu dan merasa senang secara estetis, maka sejarah menjalankan fungsi...",
+                options: [
+                    "Instruktif",
+                    "Informatif",
+                    "Edukatif",
+                    "Rekreatif",
+                    "Asosiatif"
+                ],
+                correct: 3, // Index 3 -> D
+                explanation: "Sejarah bersifat rekreatif apabila karya atau situs sejarah mampu menyuguhkan hiburan intelektual, ketenangan estetika, serta tamasya imajinatif."
+            },
+            {
+                question: "Menurut Sartono Kartodirdjo, sejarah memiliki pengertian ganda. Sejarah yang didefinisikan sebagai hasil rekonstruksi karya sejarawan dari serangkaian dokumen tepercaya dikelompokkan ke dalam kategori...",
+                options: [
+                    "Sejarah secara objektif",
+                    "Sejarah secara subjektif",
+                    "Sejarah spekulatif fiktif",
+                    "Mitos purba masyarakat lokal",
+                    "Sejarah dekonstruktif kontemporer"
+                ],
+                correct: 1, // Index 1 -> B
+                explanation: "Sejarah subjektif adalah hasil rekonstruksi atau tafsir sejarawan yang tidak terlepas dari sudut pandang penulisnya."
+            },
+            {
+                question: "Manfaat sejarah yang dipergunakan sebagai sarana penunjang bimbingan instruksi keterampilan praktis atau pengajaran teknologis tertentu dikenal dengan guna...",
+                options: [
+                    "Rekreatif",
+                    "Inspiratif",
+                    "Instruktif",
+                    "Asosiatif",
+                    "Evolutif"
+                ],
+                correct: 2, // Index 2 -> C
+                explanation: "Guna instruktif terjadi ketika materi sejarah difungsikan sebagai media pelatihan atau alat bantu menyampaikan pesan kurikuler secara sistematis."
+            },
+            {
+                question: "Keterkaitan temporal yang tidak terpisahkan dalam studi ilmu sejarah adalah kesinambungan peristiwa lintas...",
+                options: [
+                    "Dimensi ruang tanpa melibatkan manusia sama sekali",
+                    "Kumpulan ramalan-ramalan masa depan semata",
+                    "Masa lalu, masa kini, dan rancangan masa depan yang berkesinambungan",
+                    "Hanya masa lampau yang terkunci rapat dan sudah mati",
+                    "Mitos dewa-dewi mitologi Yunani Kuno"
+                ],
+                correct: 2, // Index 2 -> C
+                explanation: "Sejarah menghubungkan masa lalu, masa kini, dan masa depan dalam alur keterkaitan kausalitas yang utuh."
+            },
+            {
+                question: "Siswa SMAN 4 Pangkep berkunjung ke Kompleks Prasejarah Leang-Leang Maros. Di sana mereka belajar sejarah batu sekaligus menikmati pemandangan tebing alam karst. Agenda ini memadukan guna sejarah secara...",
+                options: [
+                    "Edukatif dan Instruktif",
+                    "Inspiratif dan Evolutif",
+                    "Edukatif dan Rekreatif",
+                    "Spekulatif dan Instruktif",
+                    "Inspiratif dan Instruktif"
+                ],
+                correct: 2, // Index 2 -> C
+                explanation: "Belajar memahami manusia prasejarah bernilai Edukatif, sedangkan kekaguman estetis atas alam gua karst bernilai Rekreatif."
+            },
+            {
+                question: "Unsur pokok sejarah yang memegang peranan vital sebagai pelaku, saksi mata, sekaligus penggerak seluruh dinamika peradaban sejarah adalah...",
+                options: [
+                    "Ruang geografis",
+                    "Waktu mutlak kronologis",
+                    "Keadaan alam liar",
+                    "Kekuatan supranatural gaib",
+                    "Manusia"
+                ],
+                correct: 4, // Index 4 -> E
+                explanation: "Manusia adalah aktor dan penggerak utama peristiwa sejarah. Tanpa manusia, sejarah sebagai suatu dinamika kemanusiaan tidak akan pernah ada."
+            }
+        ];
+
+        // Active state of Quiz engine
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let score = 0;
+        let userAnswers = []; // Save indexes of user picks
+
+        function startQuiz() {
+            playSound('click');
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            selectedOption = null;
+            
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const data = quizData[currentQuestion];
+            
+            // Progress Bar & Question indicators
+            document.getElementById('quiz-num').innerText = currentQuestion + 1;
+            const progressPercent = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('quiz-bar').style.width = `${progressPercent}%`;
+            
+            // Question Statement Text
+            document.getElementById('quiz-question').innerText = data.question;
+            
+            // Render Options
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `option-${idx}`;
+                btn.onclick = () => selectOption(idx);
+                btn.className = "w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800/20 hover:bg-slate-800/60 hover:border-emerald-500/30 transition-all flex items-start gap-3 text-xs text-slate-300 group";
+                
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-emerald-500/20 group-hover:text-emerald-400 shrink-0 font-mono">
+                        ${letters[idx]}
+                    </span>
+                    <span class="leading-relaxed flex-1">${opt}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Adjust controls
+            const btnAction = document.getElementById('quiz-btn-action');
+            btnAction.innerText = "Periksa Jawaban";
+            btnAction.className = "px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-lg active:scale-95 transition-all";
+            btnAction.onclick = checkAnswer;
+            
+            document.getElementById('quiz-btn-prev').disabled = currentQuestion === 0;
+        }
+
+        function selectOption(idx) {
+            playSound('click');
+            // Check if option can be edited (before verifying state change)
+            if (document.getElementById('quiz-btn-action').innerText === "Selanjutnya") return;
+            
+            selectedOption = idx;
+            
+            // Highlight active visually
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`option-${i}`);
+                if (i === idx) {
+                    btn.className = "w-full text-left p-3 rounded-xl border border-emerald-400 bg-emerald-500/10 transition-all flex items-start gap-3 text-xs text-emerald-200 group";
+                    btn.querySelector('span').className = "w-6 h-6 rounded-lg bg-emerald-400 border border-emerald-300 flex items-center justify-center text-[10px] font-bold text-slate-950 shrink-0 font-mono";
+                } else {
+                    btn.className = "w-full text-left p-3 rounded-xl border border-slate-700 bg-slate-800/20 hover:bg-slate-800/60 hover:border-emerald-500/30 transition-all flex items-start gap-3 text-xs text-slate-300 group";
+                    btn.querySelector('span').className = "w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-emerald-500/20 group-hover:text-emerald-400 shrink-0 font-mono";
+                }
+            }
+        }
+
+        function checkAnswer() {
+            if (selectedOption === null) {
+                // Must select option message alternative to native alert
+                const questionBox = document.getElementById('quiz-question');
+                const origText = questionBox.innerText;
+                questionBox.innerHTML = `<span class="text-amber-400 font-extrabold flex items-center gap-1"><i data-lucide="alert-triangle" class="w-4 h-4"></i> SILAKAN PILIH SALAH SATU JAWABAN LEBIH DULU!</span>`;
+                lucide.createIcons();
+                setTimeout(() => { questionBox.innerText = origText; }, 1500);
+                return;
+            }
+
+            const data = quizData[currentQuestion];
+            const isCorrect = (selectedOption === data.correct);
+            
+            // Record answer history
+            userAnswers[currentQuestion] = selectedOption;
+            
+            if (isCorrect) {
+                score += 10;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            // Reveal feedback visually on buttons
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`option-${i}`);
+                if (i === data.correct) {
+                    // Correct green glow
+                    btn.className = "w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-950/30 transition-all flex items-start gap-3 text-xs text-emerald-300 group";
+                    btn.querySelector('span').className = "w-6 h-6 rounded-lg bg-emerald-500 border border-emerald-400 flex items-center justify-center text-[10px] font-bold text-slate-950 shrink-0 font-mono";
+                } else if (i === selectedOption) {
+                    // Wrong selection highlighted Red
+                    btn.className = "w-full text-left p-3 rounded-xl border-2 border-red-500 bg-red-950/20 transition-all flex items-start gap-3 text-xs text-red-300 group";
+                    btn.querySelector('span').className = "w-6 h-6 rounded-lg bg-red-500 border border-red-400 flex items-center justify-center text-[10px] font-bold text-slate-950 shrink-0 font-mono";
+                } else {
+                    btn.className = "w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-950/40 opacity-40 transition-all flex items-start gap-3 text-xs text-slate-500 group";
+                }
+            }
+
+            // Extra explanation reveal block inside page
+            const feedbackContainer = document.createElement('div');
+            feedbackContainer.className = "p-3 bg-emerald-950/20 border border-emerald-500/20 rounded-xl mt-3 text-[11px] text-emerald-300 animate-fadeIn";
+            feedbackContainer.innerHTML = `
+                <strong class="font-bold flex items-center gap-1"><i data-lucide="info" class="w-3.5 h-3.5"></i> Pembahasan:</strong>
+                <p class="mt-1">${data.explanation}</p>
+            `;
+            document.getElementById('quiz-options').appendChild(feedbackContainer);
+            lucide.createIcons();
+
+            // Transform button to "Next" control
+            const btnAction = document.getElementById('quiz-btn-action');
+            if (currentQuestion < quizData.length - 1) {
+                btnAction.innerText = "Selanjutnya";
+                btnAction.className = "px-5 py-2 bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs rounded-lg active:scale-95 transition-all";
+                btnAction.onclick = nextQuestion;
+            } else {
+                btnAction.innerText = "Selesaikan Kuis";
+                btnAction.className = "px-5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-lg active:scale-95 transition-all";
+                btnAction.onclick = showQuizResults;
+            }
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                playSound('click');
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function showQuizResults() {
+            playSound('click');
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            // Set stats elements
+            document.getElementById('result-score').innerText = score;
+            const correctCount = score / 10;
+            document.getElementById('result-ratio').innerText = `${correctCount} / 10`;
+            
+            // Customize Medal Badge
+            const medal = document.getElementById('result-medal');
+            const feedback = document.getElementById('result-feedback');
+            
+            if (score >= 80) {
+                medal.className = "w-20 h-20 bg-emerald-500/10 border-2 border-emerald-500 text-emerald-400 rounded-full flex items-center justify-center mx-auto animate-pulse";
+                medal.innerHTML = `<i data-lucide="trophy" class="w-10 h-10"></i>`;
+                feedback.innerHTML = `Luar biasa! Pemahaman Anda mengenai <strong class="text-emerald-300">Pengertian & Guna Sejarah</strong> sangat luar biasa. Anda siap untuk jenjang materi Fase E berikutnya!`;
+            } else if (score >= 60) {
+                medal.className = "w-20 h-20 bg-amber-500/10 border-2 border-amber-500 text-amber-400 rounded-full flex items-center justify-center mx-auto";
+                medal.innerHTML = `<i data-lucide="award" class="w-10 h-10"></i>`;
+                feedback.innerHTML = `Bagus sekali! Anda telah menguasai dasar pembelajaran sejarah dengan baik. Bacalah sedikit uraian materi lagi untuk menyempurnakan kompetensi Anda.`;
+            } else {
+                medal.className = "w-20 h-20 bg-red-500/10 border-2 border-red-500 text-red-400 rounded-full flex items-center justify-center mx-auto";
+                medal.innerHTML = `<i data-lucide="refresh-cw" class="w-10 h-10"></i>`;
+                feedback.innerHTML = `Jangan berkecil hati! Sejarah mengajarkan kita untuk belajar dari kekurangan masa lalu. Baca kembali materi, amati simulasi pohon sejarah, dan coba kuis ini sekali lagi!`;
+            }
+            lucide.createIcons();
+        }
+
+        function restartQuiz() {
+            playSound('click');
+            startQuiz();
+        }
+
+        // Initialize Lucide vector graphics icons on DOM Content Load
+        window.addEventListener('DOMContentLoaded', (event) => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
